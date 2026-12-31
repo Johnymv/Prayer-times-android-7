@@ -1,0 +1,13 @@
+{
+  "appId": "com.irf.salaattimes",
+  "appName": "Salaat Times",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
