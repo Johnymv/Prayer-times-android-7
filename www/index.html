@@ -87,7 +87,7 @@ function events(now){
   PR.forEach(([id,name])=>{let t=b[id];if(a){const v=a.times[id==='zuhr'?'dhuhr':id];if(v)t=lon(key,v)}out.push({id,name,t:t+S.off[id]*6e4})})}
  return out.sort((a,b)=>a.t-b.t);
 }
-const tf=ms=>{const s=new Date(ms).toLocaleTimeString('en-GB',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:true});const [a,b]=s.split(' ');return[a,b.toUpperCase()]};
+const tf=ms=>{const [hh,mm]=new Date(ms).toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).split(':'),H=(+hh)%24;return[(H%12||12)+':'+mm,H>=12?'PM':'AM']};
 const hm=ms=>{const [a,b]=tf(ms);return a+' '+b};
 
 const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
